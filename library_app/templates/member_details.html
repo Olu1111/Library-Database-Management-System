@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="member-header">
+    <h2>{{ member.Name }}</h2>
+    <a href="{{ url_for('edit_member', member_id=member.MemberID) }}" class="btn">Edit</a>
+</div>
+
+<div class="member-details">
+    <div class="detail-row">
+        <span class="detail-label">Email:</span>
+        <span>{{ member.Email }}</span>
+    </div>
+    <div class="detail-row">
+        <span class="detail-label">Phone:</span>
+        <span>{{ member.Phone }}</span>
+    </div>
+    <div class="detail-row">
+        <span class="detail-label">Membership:</span>
+        <span>{{ member.MembershipType }} (since {{ member.MembershipDate }})</span>
+    </div>
+    <div class="detail-row">
+        <span class="detail-label">Borrow Limit:</span>
+        <span>{{ member.BorrowLimit }} books</span>
+    </div>
+</div>
+
+<h3>Currently Borrowed</h3>
+{% if current_loans %}
+<table>
+    <tr>
+        <th>Book</th>
+        <th>Due Date</th>
+    </tr>
+    {% for loan in current_loans %}
+    <tr>
+        <td>{{ loan.book.Title }}</td>
+        <td {% if loan.DueDate < datetime.now().date() %}class="overdue"{% endif %}>
+            {{ loan.DueDate }}
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+{% else %}
+<p>No books currently borrowed.</p>
+{% endif %}
+
+<a href="{{ url_for('members') }}" class="btn">Back to All Members</a>
+{% endblock %}

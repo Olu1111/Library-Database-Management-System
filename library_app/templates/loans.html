@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h2>Current Loans</h2>
+    <table>
+        <tr>
+            <th>Loan ID</th>
+            <th>Book</th>
+            <th>Member</th>
+            <th>Checkout Date</th>
+            <th>Due Date</th>
+            <th>Status</th>
+            <th>Fine</th>
+            <th>Actions</th>
+        </tr>
+        {% for loan in loans %}
+        <tr>
+            <td>{{ loan.LoanID }}</td>
+            <td>{{ loan.book.Title }}</td>
+            <td>{{ loan.member.Name }}</td>
+            <td>{{ loan.CheckoutDate }}</td>
+            <td>{{ loan.DueDate }}</td>
+            <td>
+                {% if loan.ReturnDate %}
+                    Returned on {{ loan.ReturnDate }}
+                {% else %}
+                    Checked Out
+                {% endif %}
+            </td>
+            <td>${{ loan.FineAmount }}</td>
+            <td>
+                {% if not loan.ReturnDate %}
+                <form action="{{ url_for('return_book', loan_id=loan.LoanID) }}" method="post">
+                    <button type="submit">Return</button>
+                </form>
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+{% endblock %}

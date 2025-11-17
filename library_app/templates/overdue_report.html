@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Overdue Books Report</h2>
+
+{% if loans %}
+<table>
+    <tr>
+        <th>Loan ID</th>
+        <th>Book</th>
+        <th>Member</th>
+        <th>Due Date</th>
+        <th>Days Overdue</th>
+    </tr>
+    {% for loan in loans %}
+    <tr>
+        <td>{{ loan.LoanID }}</td>
+        <td>{{ loan.book.Title }}</td>
+        <td>{{ loan.member.Name }}</td>
+        <td>{{ loan.DueDate }}</td>
+        <td>{{ (datetime.now().date() - loan.DueDate).days }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% else %}
+<p>No overdue books at this time.</p>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Library Dashboard</h1>
+
+<div class="stats-grid">
+    <div class="stat-card">
+        <h3>Total Books</h3>
+        <p>{{ stats.total_books }}</p>
+    </div>
+    <div class="stat-card">
+        <h3>Available Books</h3>
+        <p>{{ stats.available_books }}</p>
+    </div>
+    <div class="stat-card">
+        <h3>Total Members</h3>
+        <p>{{ stats.total_members }}</p>
+    </div>
+    <div class="stat-card">
+        <h3>Active Loans</h3>
+        <p>{{ stats.active_loans }}</p>
+    </div>
+    <div class="stat-card">
+        <h3>Overdue Loans</h3>
+        <p>{{ stats.overdue_loans }}</p>
+    </div>
+    <div class="stat-card">
+        <h3>Unpaid Fines</h3>
+        <p>{{ stats.unpaid_fines }}</p>
+    </div>
+</div>
+
+<div class="quick-links">
+    <a href="{{ url_for('loans') }}" class="btn">View All Loans</a>
+    <a href="{{ url_for('overdue_report') }}" class="btn btn-warning">View Overdue</a>
+    <a href="{{ url_for('popular_books_report') }}" class="btn">Popular Books</a>
+</div>
+{% endblock %}

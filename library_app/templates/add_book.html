@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Add New Book</h2>
+<form method="POST">
+    <div>
+        <label>Title:</label>
+        <input type="text" name="title" required>
+    </div>
+    <div>
+        <label>ISBN:</label>
+        <input type="text" name="isbn" required>
+    </div>
+    <div>
+        <label>Publication Year:</label>
+        <input type="text" name="year" required>
+    </div>
+    <div>
+        <label>Edition:</label>
+        <input type="text" name="edition">
+    </div>
+    <div>
+        <label>Category:</label>
+        <input type="text" name="category">
+    </div>
+    <div>
+        <label>Shelf Location:</label>
+        <input type="text" name="location">
+    </div>
+    <div>
+        <label>Publisher:</label>
+        <select name="publisher_id" required>
+            {% for publisher in publishers %}
+            <option value="{{ publisher.PublisherID }}">{{ publisher.Name }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <button type="submit">Add Book</button>
+</form>
+{% endblock %}

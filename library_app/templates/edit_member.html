@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h2>Edit Member</h2>
+    <form method="POST" action="{{ url_for('edit_member', member_id=member.MemberID) }}">
+        <div class="form-group">
+            <label for="name">Name:</label>
+            <input type="text" class="form-control" id="name" name="name" value="{{ member.Name }}" required>
+        </div>
+        <div class="form-group">
+            <label for="email">Email:</label>
+            <input type="email" class="form-control" id="email" name="email" value="{{ member.Email }}" required>
+        </div>
+        <div class="form-group">
+            <label for="phone">Phone:</label>
+            <input type="tel" class="form-control" id="phone" name="phone" value="{{ member.Phone }}" required>
+        </div>
+        <div class="form-group">
+            <label for="address">Address:</label>
+            <textarea class="form-control" id="address" name="address" required>{{ member.Address }}</textarea>
+        </div>
+        <div class="form-group">
+            <label for="type">Membership Type:</label>
+            <select class="form-control" id="type" name="type" required>
+                <option value="Student" {% if member.MembershipType == 'Student' %}selected{% endif %}>Student</option>
+                <option value="Adult" {% if member.MembershipType == 'Adult' %}selected{% endif %}>Adult</option>
+                <option value="Premium" {% if member.MembershipType == 'Premium' %}selected{% endif %}>Premium</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label for="limit">Borrow Limit:</label>
+            <input type="number" class="form-control" id="limit" name="limit" value="{{ member.BorrowLimit }}" required>
+        </div>
+        <button type="submit" class="btn btn-primary">Update Member</button>
+        <a href="{{ url_for('member_details', member_id=member.MemberID) }}" class="btn btn-secondary">Cancel</a>
+    </form>
+{% endblock %}

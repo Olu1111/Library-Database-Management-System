@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h2>Genre Statistics</h2>
+    <table>
+        <tr>
+            <th>Genre</th>
+            <th>Number of Books</th>
+        </tr>
+        {% for genre in genre_stats %}
+        <tr>
+            <td>{{ genre.GenreName }}</td>
+            <td>{{ genre.book_count }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+{% endblock %}

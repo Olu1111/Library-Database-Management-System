@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="book-header">
+    <h2>{{ book.Title }}</h2>
+    <a href="{{ url_for('edit_book', book_id=book.BookID) }}" class="btn">Edit</a>
+</div>
+
+<div class="book-details">
+    <div class="detail-row">
+        <span class="detail-label">ISBN:</span>
+        <span>{{ book.ISBN }}</span>
+    </div>
+    <div class="detail-row">
+        <span class="detail-label">Authors:</span>
+        <span>
+            {% for author in book.authors %}
+                {{ author.Name }}{% if not loop.last %}, {% endif %}
+            {% endfor %}
+        </span>
+    </div>
+    <div class="detail-row">
+        <span class="detail-label">Publisher:</span>
+        <span>{{ book.publisher.Name }}</span>
+    </div>
+    <div class="detail-row">
+        <span class="detail-label">Status:</span>
+        <span class="status-{{ book.State|lower|replace(' ', '') }}">
+            {{ book.State }}
+        </span>
+    </div>
+</div>
+
+<h3>Copies Available</h3>
+<table>
+    <tr>
+        <th>Copy ID</th>
+        <th>Status</th>
+        <th>Acquired On</th>
+    </tr>
+    {% for copy in book.copies %}
+    <tr>
+        <td>{{ copy.CopyID }}</td>
+        <td>{{ copy.State }}</td>
+        <td>{{ copy.AcquisitionDate }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+<a href="{{ url_for('books') }}" class="btn">Back to All Books</a>
+{% endblock %}

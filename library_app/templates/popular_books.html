@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Most Popular Books</h2>
+
+<table>
+    <tr>
+        <th>Rank</th>
+        <th>Book</th>
+        <th>Times Borrowed</th>
+    </tr>
+    {% for book, loan_count in books %}
+    <tr>
+        <td>{{ loop.index }}</td>
+        <td>{{ book.Title }}</td>
+        <td>{{ loan_count }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

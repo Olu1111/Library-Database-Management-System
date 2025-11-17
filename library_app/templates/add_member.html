@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Add New Member</h2>
+<form method="POST">
+    <div>
+        <label>Name:</label>
+        <input type="text" name="name" required>
+    </div>
+    <div>
+        <label>Email:</label>
+        <input type="email" name="email">
+    </div>
+    <div>
+        <label>Phone:</label>
+        <input type="text" name="phone">
+    </div>
+    <div>
+        <label>Address:</label>
+        <textarea name="address"></textarea>
+    </div>
+    <div>
+        <label>Membership Type:</label>
+        <select name="type" required>
+            <option value="Student">Student</option>
+            <option value="Adult">Adult</option>
+            <option value="Premium">Premium</option>
+        </select>
+    </div>
+    <div>
+        <label>Borrow Limit:</label>
+        <input type="number" name="limit" value="3" min="1" max="10">
+    </div>
+    <button type="submit">Add Member</button>
+</form>
+{% endblock %}

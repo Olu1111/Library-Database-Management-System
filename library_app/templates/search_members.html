@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Search Members</h2>
+<form method="POST">
+    <input type="text" name="query" placeholder="Search members..." value="{{ query or '' }}">
+    <button type="submit">Search</button>
+</form>
+
+{% if query %}
+    <h3>Results for "{{ query }}"</h3>
+    {% if members %}
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Type</th>
+        </tr>
+        {% for member in members %}
+        <tr>
+            <td>{{ member.MemberID }}</td>
+            <td>{{ member.Name }}</td>
+            <td>{{ member.Email }}</td>
+            <td>{{ member.Phone }}</td>
+            <td>{{ member.MembershipType }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+    {% else %}
+    <p>No members found matching your search.</p>
+    {% endif %}
+{% endif %}
+{% endblock %}
